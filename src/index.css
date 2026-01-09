@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 45 30% 97%;
+    --foreground: 160 25% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 25% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 25% 20%;
+
+    --primary: 158 45% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 40% 94%;
+    --secondary-foreground: 160 25% 25%;
+
+    --muted: 45 25% 92%;
+    --muted-foreground: 160 15% 40%;
+
+    --accent: 158 35% 65%;
+    --accent-foreground: 160 30% 15%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 20% 88%;
+    --input: 45 20% 88%;
+    --ring: 158 45% 52%;
+
+    --radius: 1rem;
+
+    /* Custom Attento colors - soft & welcoming */
+    --coral: 16 70% 72%;
+    --coral-light: 16 65% 85%;
+    --coral-dark: 16 60% 55%;
+    --cream: 45 45% 95%;
+    --teal: 158 40% 55%;
+    --teal-light: 158 35% 88%;
+    --warm-gray: 45 10% 55%;
+    
+    /* Soft gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(158 40% 55% / 0.12) 0%, hsl(90 45% 75% / 0.15) 50%, hsl(45 50% 92% / 0.25) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(45 45% 96%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(158 45% 55%) 0%, hsl(158 35% 68%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 158 45% 52%;
+  }
+
+  .dark {
+    --background: 160 20% 8%;
+    --foreground: 45 25% 92%;
+
+    --card: 160 18% 12%;
+    --card-foreground: 45 25% 92%;
+
+    --popover: 160 18% 12%;
+    --popover-foreground: 45 25% 92%;
+
+    --primary: 158 45% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 45 25% 92%;
+
+    --muted: 160 12% 20%;
+    --muted-foreground: 45 15% 60%;
+
+    --accent: 158 35% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 55% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 12% 22%;
+    --input: 160 12% 22%;
+    --ring: 158 45% 55%;
+    
+    --coral: 16 60% 65%;
+    --coral-light: 16 50% 35%;
+    --coral-dark: 16 55% 50%;
+    --cream: 45 15% 15%;
+    --teal: 158 40% 50%;
+    --teal-light: 158 30% 25%;
+    --warm-gray: 45 8% 55%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(158 40% 45% / 0.2) 0%, hsl(90 35% 45% / 0.15) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(160 18% 12%) 0%, hsl(160 20% 8%) 100%);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 158 45% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Quicksand', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+  
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+  
+  .bg-gradient-soft {
+    background-image: var(--gradient-soft);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.text-gradient-strong {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(
+    135deg,
+    hsl(158 45% 35%),
+    hsl(158 45% 55%)
+  );
+  text-shadow: 0 1px 2px hsl(160 25% 20% / 0.15);
+}
+
+@layer utilities {
+  .bg-cta-dark {
+    background: linear-gradient(
+      135deg,
+      hsl(158 45% 28%),
+      hsl(158 45% 36%)
+    );
+  }
+
+  .text-cta-white {
+    color: hsl(0 0% 100%);
+  }
+
+  .text-cta-muted {
+    color: hsl(0 0% 100% / 0.85);
+  }
+}
+
